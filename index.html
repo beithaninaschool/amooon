@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>عيد ميلاد سعيد أمينة</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: "Cairo", sans-serif;
+        background: black;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 40px;
+        margin-bottom: 10px;
+        font-size: 50px;
+        text-shadow: 0 0 15px #ff00ff;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff66ff; }
+        to { text-shadow: 0 0 25px #ffffff; }
+    }
+
+    /* قلوب تتطاير */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        color: #ff66cc;
+        font-size: 25px;
+        animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .message {
+        margin-top: 5px;
+        font-size: 28px;
+        text-shadow: 0 0 10px #fff;
+        line-height: 1.7;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- موسيقى تعمل تلقائياً -->
+<audio autoplay loop>
+    <source src="birthday-music.mp3" type="audio/mpeg">
+</audio>
+
+<h1>عيد ميلاد سعيد يا أمينة 🎂✨</h1>
+
+<div class="message">
+    كل عام وأنت بخير مس أمينة الغالية  
+    <br>
+    أتمنى لك يوماً سعيداً مشرقاً ومكللاً بالصحة والعافية وهدأة البال  
+    <br>
+    مع أطيب الأمنيات  
+    <br>
+    مديرتك/ د. ليانا جابر
+</div>
+
+<!-- قلوب -->
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
